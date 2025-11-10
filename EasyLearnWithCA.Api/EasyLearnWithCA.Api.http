@@ -1,0 +1,6 @@
+@EasyLearnWithCA.Api_HostAddress = http://localhost:5249
+
+GET {{EasyLearnWithCA.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
