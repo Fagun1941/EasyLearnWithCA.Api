@@ -1,9 +1,12 @@
+using EasyLearnWithCA.Application.Interfaces;
 using EasyLearnWithCA.Domain.Entities;
 using EasyLearnWithCA.Infrastructure;
 using EasyLearnWithCA.Infrastructure.Data;
+using EasyLearnWithCA.Infrastructure.Repository;
 using EasyLearnWithCA.Infrastructure.Seed;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Reflection;
 
 
@@ -25,6 +28,8 @@ builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(EasyLearnWithCA.Application.AssemblyMarker).Assembly)
 );
 builder.Services.AddInfrastructureServices();
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {
@@ -36,6 +41,13 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/api/account/login";
+    options.LogoutPath = "/api/account/logout";
+});
+
 
 var app = builder.Build();
 

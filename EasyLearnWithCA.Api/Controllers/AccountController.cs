@@ -1,6 +1,7 @@
 ﻿using EasyLearnWithCA.Application.Accounts.Commands;
 using EasyLearnWithCA.Application.Accounts.DTOs;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,20 +22,22 @@ namespace EasyLearnWithCA.Api.Controllers
             return result.Succeeded ? Ok("User registered successfully") : BadRequest(result.Errors);
         }
 
-        //[HttpPost("login")]
-        //public async Task<IActionResult> Login(LoginDTO dto)
-        //{
-        //    var response = await _mediator.Send(new LoginUserCommand(dto));
-        //    return response == null ? Unauthorized("Invalid credentials") : Ok(response);
-        //}
+        [HttpPost("login")]
+        public async Task<IActionResult> Login(LoginCommand command)
+        {
+            var success = await _mediator.Send(command);
+            if (!success) return Unauthorized("Invalid email or password");
 
-        //[HttpPost("logout")]
-        //public async Task<IActionResult> Logout([FromHeader(Name = "X-Refresh-Token")] string refreshToken)
-        //{
-        //    var accessToken = HttpContext.Request.Headers["Authorization"].ToString().Replace("Bearer ", "");
-        //    await _mediator.Send(new LogoutUserCommand(accessToken, refreshToken));
-        //    return Ok(new { message = "User logged out successfully" });
-        //}
+            return Ok("Login successful");
+        }
+
+        [Authorize]
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout()
+        {
+            await _mediator.Send(new LogoutCommand());
+            return Ok("Logout successful");
+        }
 
         //[HttpPost("refresh")]
         //public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequest request)

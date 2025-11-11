@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <Folder Include="Accounts\Queries\" />
+    <Folder Include="Course\Queries\" />
   </ItemGroup>
 
   <ItemGroup>
